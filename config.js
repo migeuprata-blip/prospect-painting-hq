@@ -8,6 +8,7 @@ window.HQ=function(h){
   return {
     brand:"Prospect Painting HQ",
     store:"ppt",
+    bossChip:"Manager",bossText:"Manages jobs + approvals",
     showReviews:false,
     theme:{"--hi":"#2f7d6d","--warn":"#d9542f"},
     avaJob:"Press 2 · painting calls",
@@ -45,7 +46,7 @@ window.HQ=function(h){
       {id:"est",name:"Estimator",kind:"bot",style:"est",col:"#c9a27a",dark:"#7d5a38",acc:"#f4e6d4",soon:"Coming soon"}
     ],
     rooms:[
-      {id:"corner",x0:0,x1:5,y0:0,y1:4.2,who:"miguel",label:"Miguel"},{id:"hq",x0:5,x1:9.5,y0:0,y1:4.2,who:"maple",label:"HQ · Maple"},
+      {id:"corner",x0:0,x1:5,y0:0,y1:4.2,who:"miguel",label:"Miguel · Manager"},{id:"hq",x0:5,x1:9.5,y0:0,y1:4.2,who:"maple",label:"HQ · Maple"},
       {id:"workshop",x0:9.5,x1:13.5,y0:0,y1:4.2,who:"claude",label:"Workshop"},{id:"call",x0:13.5,x1:17.5,y0:0,y1:4.2,who:"ava",label:"Call center"},
       {id:"studio",x0:17.5,x1:21.5,y0:0,y1:4.2,who:"p2",label:"Design studio"},{id:"estroom",x0:21.5,x1:25.5,y0:0,y1:4.2,who:"est",label:"Estimator · soon",wall:"#e8e2d4"},
       {id:"break",x0:25.5,x1:30,y0:0,y1:4.2,label:"Break room",floor:["#e8e2d4","#c9c0ad"]},

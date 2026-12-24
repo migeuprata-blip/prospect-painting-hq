@@ -3,30 +3,33 @@
    No schedule sync yet (Google Calendar planned): job panels show "not connected" until Maple publishes a feed. */
 window.HQ=function(h){
   const {nextDaily,nextEvery,inWin,everyActive,dow,everyOther}=h;
-  const designerDay=everyOther("2026-12-16");
+  const minD=(a,b)=>a&&b?(a<b?a:b):a||b;
   const swatch=["#f6d6c8","#d8e8d0","#d6e4f2","#f5e6b8","#e6d8f0","#f2d0d8","#d0ece6","#f0dcc2"];
   return {
     brand:"Prospect Painting HQ",
     store:"ppt",
+    closed:["2026-12-25","2027-01-01"],closedText:"Closed today · lead alerts only",
     bossChip:"Manager",bossText:"Manages jobs + approvals",
-    showReviews:false,
+    showReviews:true,
+    google:{reviews:10,stars:5,goal:30},  /* Muse notes Dec 24; Muse's feed overrides once published */
     theme:{"--hi":"#2f7d6d","--warn":"#d9542f"},
-    avaJob:"Press 1 · painting calls",
+    avaJob:"Press 2 · painting calls",
     avaText:"Answering painting calls 24/7",
     words:{one:"job",plural:"jobs",now:"Painting now",out:"Out painting",noneToday:"No painting jobs today.",noneDay:"No jobs",synced:"Schedule synced",nosync:"Schedule not connected yet"},
     numsEmpty:"Job numbers show here once the painting schedule is connected.",
     alertKind:{p1:"lead",p8:"lead",p2:"post",p6:"review"},
     runs:[
-      {bot:"p1",name:"Lead Alert",job:"projects@ + Ava calls",next:n=>nextEvery(n,15,8,21),act:n=>everyActive(n,15,8,21,2),doing:"Checking new leads…"},
-      {bot:"p8",name:"Info Bot",job:"info@ inbox",next:n=>nextEvery(n,15,8,21),act:n=>everyActive(n,15,8,21,2),doing:"Checking info@…"},
-      {bot:"p9",name:"Forecaster",job:"Crew-town weather",next:n=>nextDaily(n,6,30),act:n=>inWin(n,6,30,10),doing:"Writing the weather text…"},
+      {bot:"p1",name:"Lead Alert",job:"projects@ + Ava calls",closedOk:true,next:n=>nextEvery(n,15,8,21),act:n=>everyActive(n,15,8,21,2),doing:"Checking new leads…"},
+      {bot:"p8",name:"Info Bot",job:"info@ inbox",closedOk:true,next:n=>nextEvery(n,15,8,21),act:n=>everyActive(n,15,8,21,2),doing:"Checking info@…"},
+      {bot:"p9",name:"Forecaster",job:"Job days only",next:n=>nextDaily(n,6,30),act:n=>inWin(n,6,30,10),doing:"Writing the weather text…"},
       {bot:"p4",name:"Quote Follow-Ups",job:"Chases estimates",next:n=>nextDaily(n,9,30),act:n=>inWin(n,9,30,10),doing:"Checking open estimates…"},
-      {bot:"p6",name:"Google Page Tracker",job:"Posts + review watch",next:n=>{const a=nextDaily(n,10,0,dow([1,4])),b=nextEvery(n,60,8,21,50);return a&&b?(a<b?a:b):a||b},
+      {bot:"p6",name:"Google Page Tracker",job:"Posts + review watch",next:n=>minD(nextDaily(n,10,0,dow([1,4])),nextEvery(n,60,8,21,50)),
         act:n=>inWin(n,10,0,15,dow([1,4]))||everyActive(n,60,8,21,2,50),doing:n=>inWin(n,10,0,15,dow([1,4]))?"Drafting Google post…":"Watching for new reviews…"},
       {bot:"p5",name:"Review Seeker",job:"Asks for reviews",next:n=>nextDaily(n,10,30,dow([3,6])),act:n=>inWin(n,10,30,15,dow([3,6])),doing:"Drafting review asks…"},
-      {bot:"p3",name:"Partner Outreach",job:"5 agencies/day",next:n=>nextDaily(n,16,0),act:n=>inWin(n,16,0,20),doing:"Writing 5 agency drafts…"},
+      {bot:"p3",name:"Partner Outreach",job:"Cold emails",paused:"Paused · back mid-Jan",pausedShort:"mid-Jan",next:n=>nextDaily(n,8,30,dow([1,2,3,4,5])),act:n=>false,doing:""},
       {bot:"p7",name:"Invoice Manager",job:"Wix invoices",next:n=>nextDaily(n,17,0),act:n=>inWin(n,17,0,10),doing:"Checking invoices…"},
-      {bot:"p2",name:"Designer",job:"Reel/post draft",next:n=>nextDaily(n,18,30,designerDay),act:n=>inWin(n,18,30,20,designerDay),doing:"Designing today's post…"},
+      {bot:"p2",name:"Designer",job:"Post Tue/Thu/Sat",next:n=>minD(nextDaily(n,6,30,dow([2,4,6])),nextDaily(n,21,30,dow([1,3,5]))),
+        act:n=>inWin(n,6,30,20,dow([2,4,6]))||inWin(n,21,30,20,dow([1,3,5])),doing:n=>inWin(n,21,30,20,dow([1,3,5]))?"Researching tomorrow's post…":"Designing today's post…"},
       {bot:"maple",name:"Recap",job:"Week's numbers",next:n=>nextDaily(n,15,45,dow([5])),act:n=>inWin(n,15,45,15,dow([5])),doing:"Writing weekly recap…"}
     ],
     cast:[
@@ -43,12 +46,12 @@ window.HQ=function(h){
       {id:"p6",name:"Google Page Tracker",short:"Google",kind:"bot",style:"b6",col:"#4285f4",dark:"#1f56b3",acc:"#dbe7fd"},
       {id:"p7",name:"Invoice Manager",short:"Invoices",kind:"bot",style:"inv",col:"#5fb86a",dark:"#2f7a3a",acc:"#e2f6e4"},
       {id:"p9",name:"Forecaster",kind:"bot",style:"fc",col:"#7fa7d9",dark:"#3f6699",acc:"#e6eefa"},
-      {id:"est",name:"Estimator",kind:"bot",style:"est",col:"#c9a27a",dark:"#7d5a38",acc:"#f4e6d4",soon:"Coming soon"}
+      {id:"est",name:"Estimator",kind:"bot",style:"est",col:"#c9a27a",dark:"#7d5a38",acc:"#f4e6d4",status:"Cost guide live",statusChip:"live"}
     ],
     rooms:[
       {id:"corner",x0:0,x1:5,y0:0,y1:4.2,who:"miguel",label:"Miguel · Manager"},{id:"hq",x0:5,x1:9.5,y0:0,y1:4.2,who:"maple",label:"HQ · Maple"},
       {id:"workshop",x0:9.5,x1:13.5,y0:0,y1:4.2,who:"claude",label:"Workshop"},{id:"call",x0:13.5,x1:17.5,y0:0,y1:4.2,who:"ava",label:"Call center"},
-      {id:"studio",x0:17.5,x1:21.5,y0:0,y1:4.2,who:"p2",label:"Design studio"},{id:"estroom",x0:21.5,x1:25.5,y0:0,y1:4.2,who:"est",label:"Estimator · soon",wall:"#e8e2d4"},
+      {id:"studio",x0:17.5,x1:21.5,y0:0,y1:4.2,who:"p2",label:"Design studio"},{id:"estroom",x0:21.5,x1:25.5,y0:0,y1:4.2,who:"est",label:"Estimator",wall:"#e8e2d4"},
       {id:"break",x0:25.5,x1:30,y0:0,y1:4.2,label:"Break room",floor:["#e8e2d4","#c9c0ad"]},
       {id:"q1",x0:0,x1:3.75,y0:5.4,y1:10,who:"p1",label:"Leads",wall:swatch[0]},{id:"q8",x0:3.75,x1:7.5,y0:5.4,y1:10,who:"p8",label:"Info",wall:swatch[1]},
       {id:"q3",x0:7.5,x1:11.25,y0:5.4,y1:10,who:"p3",label:"Outreach",wall:swatch[2]},{id:"q4",x0:11.25,x1:15,y0:5.4,y1:10,who:"p4",label:"Follow-Ups",wall:swatch[3]},

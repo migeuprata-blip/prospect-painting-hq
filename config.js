@@ -11,7 +11,7 @@ window.HQ=function(h){
     bossChip:"Manager",bossText:"Manages jobs + approvals",
     showReviews:false,
     theme:{"--hi":"#2f7d6d","--warn":"#d9542f"},
-    avaJob:"Press 2 · painting calls",
+    avaJob:"Press 1 · painting calls",
     avaText:"Answering painting calls 24/7",
     words:{one:"job",plural:"jobs",now:"Painting now",out:"Out painting",noneToday:"No painting jobs today.",noneDay:"No jobs",synced:"Schedule synced",nosync:"Schedule not connected yet"},
     numsEmpty:"Job numbers show here once the painting schedule is connected.",
